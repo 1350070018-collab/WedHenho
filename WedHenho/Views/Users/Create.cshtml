@@ -1,0 +1,57 @@
+@model WedHenho.Models.User
+
+<div class="container mt-5 mb-5">
+    <div class="row justify-content-center">
+        <div class="col-md-6">
+            <div class="card border-0 shadow-lg rounded-4 overflow-hidden">
+                <div class="card-header bg-danger text-white text-center py-4">
+                    <h2 class="mb-0 fw-bold"><i class="bi bi-person-heart"></i> Tạo Hồ Sơ Mới</h2>
+                </div>
+                <div class="card-body p-4 p-md-5">
+                    <form asp-action="Create" enctype="multipart/form-data">
+                        <div class="mb-3">
+                            <label class="form-label fw-bold">Tên của bạn</label>
+                            <div class="input-group">
+                                <span class="input-group-text bg-light border-end-0 rounded-start-pill"><i class="bi bi-person"></i></span>
+                                <input asp-for="Name" class="form-control bg-light border-start-0 rounded-end-pill" placeholder="Ví dụ: Nguyễn Văn A" required>
+                            </div>
+                        </div>
+
+                        <div class="row">
+                            <div class="col-6 mb-3">
+                                <label class="form-label fw-bold">Tuổi</label>
+                                <input asp-for="Age" type="number" class="form-control bg-light rounded-pill" min="18" value="18">
+                            </div>
+                            <div class="col-6 mb-3">
+                                <label class="form-label fw-bold">Giới tính</label>
+                                <select asp-for="Gender" class="form-select bg-light rounded-pill">
+                                    <option value="Nam">Nam</option>
+                                    <option value="Nữ">Nữ</option>
+                                    <option value="Khác">Khác</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label fw-bold">Giới thiệu bản thân</label>
+                            <textarea asp-for="Bio" class="form-control bg-light rounded-4" rows="3" placeholder="Sở thích, tính cách..."></textarea>
+                        </div>
+
+                        <div class="mb-4">
+                            <label class="form-label fw-bold">Chọn ảnh đại diện</label>
+                            <input type="file" name="profilePicture" class="form-control rounded-pill" accept="image/*" required>
+                            <small class="text-muted ms-2 mt-1 d-block italic">* Ảnh đẹp sẽ giúp bạn có nhiều lượt thích hơn!</small>
+                        </div>
+
+                        <div class="d-grid gap-2">
+                            <button type="submit" class="btn btn-danger btn-lg rounded-pill fw-bold shadow">
+                                Hoàn tất đăng ký
+                            </button>
+                            <a asp-action="Index" class="btn btn-link text-secondary text-center">Quay lại danh sách</a>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

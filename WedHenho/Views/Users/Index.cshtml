@@ -1,0 +1,60 @@
+@model IEnumerable<WedHenho.Models.User>
+
+<div class="container mt-4">
+    <div class="text-center mb-5 p-5 bg-white rounded-4 shadow-sm">
+        <h1 class="display-4 fw-bold text-danger animate__animated animate__heartBeat animate__infinite">💖 Cộng đồng Kết nối</h1>
+        <p class="lead text-muted">Nơi những trái tim tìm thấy nhau</p>
+        <a asp-action="Create" class="btn btn-danger btn-lg rounded-pill px-5 shadow-lg fw-bold">
+            <i class="bi bi-heart-fill me-2"></i> Tham gia ngay
+        </a>
+    </div>
+
+    <div class="row row-cols-1 row-cols-md-3 row-cols-lg-4 g-4">
+        @if (!Model.Any())
+        {
+            <div class="col-12 text-center py-5">
+                <p class="text-muted italic">Chưa có thành viên nào. Hãy là người đầu tiên đăng ký!</p>
+            </div>
+        }
+        @foreach (var item in Model)
+        {
+            <div class="col">
+                <div class="card h-100 border-0 shadow profile-card">
+                    <div class="position-relative overflow-hidden">
+                        @if (!string.IsNullOrEmpty(item.ProfilePicture))
+                        {
+                            <img src="~/images/users/@item.ProfilePicture" class="card-img-top profile-img" alt="@item.Name">
+                        }
+                        else
+                        {
+                            <img src="https://ui-avatars.com/api/?name=@item.Name&size=300&background=random" class="card-img-top profile-img" alt="Default">
+                        }
+                        <div class="age-badge">@item.Age tuổi</div>
+                    </div>
+                    <div class="card-body text-center">
+                        <h5 class="card-title fw-bold text-dark">@item.Name</h5>
+                        <div class="mb-2">
+                            <span class="badge @(item.Gender == "Nam" ? "bg-primary" : "bg-danger") rounded-pill">@item.Gender</span>
+                        </div>
+                        <p class="card-text text-muted small px-2">"@item.Bio"</p>
+                    </div>
+                    <div class="card-footer bg-white border-0 pb-3 d-flex justify-content-center gap-2">
+                        <a asp-action="Edit" asp-route-id="@item.Id" class="btn btn-outline-warning btn-sm rounded-pill px-3">Sửa</a>
+                        <a asp-action="Delete" asp-route-id="@item.Id" class="btn btn-outline-danger btn-sm rounded-pill px-3" onclick="return confirm('Bạn chắc chắn muốn xóa?')">Xóa</a>
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+</div>
+
+<style>
+    .profile-card { transition: all 0.3s ease; border-radius: 20px; }
+    .profile-card:hover { transform: translateY(-10px); shadow: 0 10px 20px rgba(0,0,0,0.2); }
+    .profile-img { height: 280px; object-fit: cover; border-top-left-radius: 20px; border-top-right-radius: 20px; }
+    .age-badge {
+        position: absolute; bottom: 15px; right: 15px;
+        background: rgba(255, 65, 108, 0.9); color: white;
+        padding: 4px 12px; border-radius: 20px; font-weight: bold; font-size: 0.85rem;
+    }
+</style>
